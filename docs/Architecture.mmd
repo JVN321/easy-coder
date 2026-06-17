@@ -1,0 +1,65 @@
+flowchart TD
+
+    User[User]
+
+    subgraph Frontend
+        UI["Web UI / TUI / API"]
+    end
+
+    subgraph Core_Agent_Harness
+        Session["Session Manager"]
+        Context["Context Manager"]
+        Planner["Planner"]
+        Agent["Agent Loop"]
+        State["State Store"]
+    end
+
+    subgraph Memory
+        STM["Short-Term Memory"]
+        LTM["Long-Term Memory"]
+    end
+
+    subgraph Tool_System
+        ToolRouter["Tool Router"]
+
+        Web["Web Search"]
+        Python["Python Sandbox"]
+        Bash["Bash"]
+    end
+
+    subgraph Model_Layer
+        Router["Model Router"]
+
+        OpenAI["OpenAI"]
+        Claude["Claude"]
+        Local["Local Models<br/>vLLM / llama.cpp"]
+    end
+
+    subgraph Observability
+        Logs["Logs"]
+        Metrics["Metrics"]
+    end
+
+    User --> UI
+    UI --> Session
+
+    Session --> Context
+    Context --> Planner
+    Planner --> Agent
+    Agent --> State
+
+    Agent --> ToolRouter
+    ToolRouter --> Web
+    ToolRouter --> Python
+    ToolRouter --> Bash
+
+    Agent --> Router
+    Router --> OpenAI
+    Router --> Claude
+    Router --> Local
+
+    Agent --> STM
+    Agent --> LTM
+
+    Agent --> Logs
+    Agent --> Metrics

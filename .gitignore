@@ -1,0 +1,4 @@
+*.env
+node_modules/
+.cline/
+pnpm-lock.yaml
