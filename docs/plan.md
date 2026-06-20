@@ -3,10 +3,10 @@
 ## Phase 1: Foundation & TUI
 
 - [X] Initialize project with TypeScript and Ink
-- [ ] Basic TUI layout (Input area, Message history, Status bar)
-- [ ] Model Router using Vercel AI SDK
+- [X] Basic TUI layout (Input area, Message history, Status bar)
+- [X] Model Router using Vercel AI SDK
   - Support for OpenAI, Claude, and Local (vLLM/llama.cpp)
-- [ ] Basic chat functionality (Human-in-the-loop)
+- [X] Basic chat functionality (Human-in-the-loop)
 
 ## Phase 2: Core Agent Harness
 

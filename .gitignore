@@ -2,3 +2,4 @@
 node_modules/
 .cline/
 pnpm-lock.yaml
+config.json
